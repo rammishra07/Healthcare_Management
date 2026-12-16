@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "Healthcare Management System API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection for testing Healthcare Management System Django REST Framework endpoints."
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" },
+    { "key": "access_token", "value": "" },
+    { "key": "patient_id", "value": "1" },
+    { "key": "doctor_id", "value": "1" },
+    { "key": "mapping_id", "value": "1" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{access_token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/register/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Maya Lin\",\n  \"email\": \"maya.lin@clinic.org\",\n  \"password\": \"StrongPassword!2026\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "if (data.access) { pm.collectionVariables.set('access_token', data.access); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/auth/login/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"maya.lin@clinic.org\",\n  \"password\": \"StrongPassword!2026\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Patients",
+      "item": [
+        {
+          "name": "Create Patient",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/patients/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Arjun Mehta\",\n  \"age\": 42,\n  \"gender\": \"male\",\n  \"blood_group\": \"O+\",\n  \"phone\": \"+91 9876543210\",\n  \"address\": \"14 MG Road, Bengaluru\",\n  \"medical_notes\": \"Mild penicillin allergy\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List My Patients",
+          "request": { "method": "GET", "url": "{{base_url}}/api/patients/" }
+        },
+        {
+          "name": "Get Patient Detail",
+          "request": { "method": "GET", "url": "{{base_url}}/api/patients/{{patient_id}}/" }
+        },
+        {
+          "name": "Update Patient",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/patients/{{patient_id}}/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Arjun Mehta\",\n  \"age\": 43,\n  \"gender\": \"male\",\n  \"blood_group\": \"O+\",\n  \"phone\": \"+91 9876543210\",\n  \"address\": \"14 MG Road, Bengaluru\",\n  \"medical_notes\": \"Updated intake note\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Patient",
+          "request": { "method": "DELETE", "url": "{{base_url}}/api/patients/{{patient_id}}/" }
+        }
+      ]
+    },
+    {
+      "name": "Doctors",
+      "item": [
+        {
+          "name": "Create Doctor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/doctors/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kavita Rao\",\n  \"specialization\": \"Cardiology\",\n  \"license_number\": \"MED-KA-9042\",\n  \"email\": \"kavita.rao@clinic.org\",\n  \"phone\": \"+91 9123456789\",\n  \"department\": \"Cardiac Care\",\n  \"years_of_experience\": 12\n}"
+            }
+          }
+        },
+        {
+          "name": "List Doctors",
+          "request": { "method": "GET", "url": "{{base_url}}/api/doctors/" }
+        },
+        {
+          "name": "Get Doctor Detail",
+          "request": { "method": "GET", "url": "{{base_url}}/api/doctors/{{doctor_id}}/" }
+        },
+        {
+          "name": "Update Doctor",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/doctors/{{doctor_id}}/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kavita Rao\",\n  \"specialization\": \"Interventional Cardiology\",\n  \"license_number\": \"MED-KA-9042\",\n  \"email\": \"kavita.rao@clinic.org\",\n  \"phone\": \"+91 9123456789\",\n  \"department\": \"Cardiac Care\",\n  \"years_of_experience\": 13,\n  \"is_accepting_patients\": true\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Doctor",
+          "request": { "method": "DELETE", "url": "{{base_url}}/api/doctors/{{doctor_id}}/" }
+        }
+      ]
+    },
+    {
+      "name": "Mappings",
+      "item": [
+        {
+          "name": "Assign Doctor to Patient",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{base_url}}/api/mappings/",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"patient\": {{patient_id}},\n  \"doctor\": {{doctor_id}},\n  \"care_role\": \"primary\",\n  \"handoff_notes\": \"Initial cardiology consultation\"\n}"
+            }
+          }
+        },
+        {
+          "name": "List All Mappings",
+          "request": { "method": "GET", "url": "{{base_url}}/api/mappings/" }
+        },
+        {
+          "name": "Get Doctors for Patient",
+          "request": { "method": "GET", "url": "{{base_url}}/api/mappings/{{patient_id}}/" }
+        },
+        {
+          "name": "Remove Mapping",
+          "request": { "method": "DELETE", "url": "{{base_url}}/api/mappings/{{mapping_id}}/" }
+        }
+      ]
+    }
+  ]
+}
